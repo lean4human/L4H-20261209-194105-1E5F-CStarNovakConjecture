@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a unital complex $C^*$-algebra with unit $1_A$. For integers $n,d\\ge 2$, choose $x_{j,\\ell}\\in A$ with $x_{j,\\ell}^*=x_{j,\\ell}$ for every $1\\le j\\le n$ and $1\\le\\ell\\le d$.",
+      "id": "domain-and-inputs",
+      "lean_fragment": "∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n    (n d : ℕ), 2 ≤ n → 2 ≤ d → ∀ x : Fin n → Fin d → A,\n    (∀ j l, IsSelfAdjoint (x j l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_{jk}=\\left(\\prod_{\\ell=1}^{d}\n  \\frac{1_A+\\cos(x_{j,\\ell}-x_{k,\\ell})}{2}\\right)-\\frac{1}{n}1_A,\n\\qquad 1\\le j,k\\le n.\n$$",
+      "id": "matrix-entries",
+      "lean_fragment": "(List.ofFn fun l => (2 : ℂ)⁻¹ • (1 + cstarNovakCos (x j l - x k l))).prod -\n    ((n : ℂ)⁻¹) • 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_{kj}=M_{jk}^* \\quad (1\\le j,k\\le n)",
+      "id": "matrix-self-adjointness",
+      "lean_fragment": "(∀ j k, star (M j k) = M k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\le \\sum_{j=1}^{n}\\sum_{k=1}^{n} M_{jk}v_k v_j^*\n\\quad\\text{for every }v\\in A^n.",
+      "id": "matrix-quadratic-form",
+      "lean_fragment": "∀ v : Fin n → A, 0 ≤ ∑ j, ∑ k, M j k * v k * star (v j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quadratic form uses the left-linear inner product $\\langle u,v\\rangle=\\sum_j u_jv_j^*$, and the inequality is in the canonical order of $A$.",
+      "id": "left-linear-inner-product",
+      "lean_fragment": "0 ≤ ∑ j, ∑ k, M j k * v k * star (v j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\cos X=\\frac{\\exp(iX)+\\exp(-iX)}{2},\n\\qquad\n\\exp Y=\\sum_{m=0}^{\\infty}\\frac{Y^m}{m!}.\n$$",
+      "id": "cosine-and-exponential",
+      "lean_fragment": "(2 : ℂ)⁻¹ • (NormedSpace.exp (Complex.I • x) +\n    NormedSpace.exp (-(Complex.I • x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target represents the canonical order by a compatible star order and quantifies over carriers in $\\mathrm{Type}\\,0$.",
+      "id": "order-and-universe",
+      "lean_fragment": "∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa4ef7418c984b2d86bead1ace48a2c45afde576",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the ordered entry formula and both positivity requirements. The fixed TrureTuring declaration refutes the Type 0 target by a two-by-two complex matrix witness.",
+      "credit": "K. Mahesh Krishna posed Conjecture 4.3 in 2021 and proved the commutative unital case in Theorem 4.4. The paper credits Jan Vybíral with the scalar theorem. The pinned TrureTuring declaration supplies the formal disproof.",
+      "motivation": "Krishna asks whether the scalar Novak matrix inequality survives when the cosine factors take values in a unital C*-algebra and are multiplied in coordinate order.",
+      "statement": "Let $A$ be a unital complex $C^*$-algebra with unit $1_A$. For integers $n,d\\ge 2$, choose $x_{j,\\ell}\\in A$ with $x_{j,\\ell}^*=x_{j,\\ell}$ for every $1\\le j\\le n$ and $1\\le\\ell\\le d$. Define $M\\in M_n(A)$ by\n\n$$\nM_{jk}=\\left(\\prod_{\\ell=1}^{d}\n  \\frac{1_A+\\cos(x_{j,\\ell}-x_{k,\\ell})}{2}\\right)-\\frac{1}{n}1_A,\n\\qquad 1\\le j,k\\le n.\n$$\n\nIs $M$ positive for every such choice? In the paper's convention, this means\n\n$$\nM_{kj}=M_{jk}^* \\quad (1\\le j,k\\le n),\\qquad\n0\\le \\sum_{j=1}^{n}\\sum_{k=1}^{n} M_{jk}v_k v_j^*\n\\quad\\text{for every }v\\in A^n.\n$$",
+      "title": "C*-algebraic Novak Conjecture (Krishna, Conjecture 4.3)"
+    },
+    "zh": {
+      "contribution": "Lean 目标写明有序条目公式和矩阵正性的两个条件。TrureTuring 的固定声明用二阶复矩阵反例否证这个 Type 0 命题。",
+      "credit": "K. Mahesh Krishna 于 2021 年提出猜想 4.3，并在定理 4.4 证明含幺交换情形。论文将标量定理归于 Jan Vybíral。形式化否证引用 TrureTuring 的固定声明。",
+      "motivation": "Krishna 问标量版 Novak 矩阵不等式在余弦因子取值于含幺 C* 代数并按坐标顺序相乘时是否仍然成立。",
+      "statement": "设 $A$ 为有单位元 $1_A$ 的复 $C^*$ 代数。取整数 $n,d\\ge 2$，并对每个 $1\\le j\\le n$ 和 $1\\le\\ell\\le d$ 选取满足 $x_{j,\\ell}^*=x_{j,\\ell}$ 的元素 $x_{j,\\ell}\\in A$。定义矩阵 $M\\in M_n(A)$，其条目为\n\n$$\nM_{jk}=\\left(\\prod_{\\ell=1}^{d}\n  \\frac{1_A+\\cos(x_{j,\\ell}-x_{k,\\ell})}{2}\\right)-\\frac{1}{n}1_A,\n\\qquad 1\\le j,k\\le n.\n$$\n\n任意这样的选取所给出的 $M$ 都是正矩阵吗？按论文的约定，正性要求\n\n$$\nM_{kj}=M_{jk}^* \\quad (1\\le j,k\\le n),\\qquad\n0\\le \\sum_{j=1}^{n}\\sum_{k=1}^{n} M_{jk}v_k v_j^*\n\\quad\\text{对每个 }v\\in A^n.\n$$",
+      "title": "C* 代数版 Novak 猜想（Krishna 猜想 4.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194105-1E5F-CStarNovakConjecture",
+  "review_scope": {
+    "boundary_cases": "The lower bounds are inclusive at two for each dimension. The diagonal and zero-vector tests are included in positivity.",
+    "correspondence": {
+      "conclusion": "For every admissible array the constructed matrix must be self-adjoint and have a nonnegative quadratic form on every A-valued vector.",
+      "correspondence": "Adding one to the finite indices retrieves the paper’s indices. The Lean product, unit multiple, and order of the quadratic-form factors match the source formulas.",
+      "definitions": "The entry uses the exponential cosine and increasing coordinate order. Positivity uses conjugate transposition and the paper’s left-linear form.",
+      "hypotheses": "The algebra is unital and complex with its compatible star order. Both dimensions are at least two and every coordinate value is self-adjoint.",
+      "reviewer": "site-review-SYgdeFT928mOswGYoUFgwReBox-H79EAJw38TQsAZfQ",
+      "scope": "The target covers Type 0 carriers. The source quantifies over unital C*-algebras, which include the algebra of the pinned counterexample.",
+      "source_statement": "Krishna, arXiv:2108.06662v1, §4, p. 10, Conjecture 4.3, with Definition 4.1 and the matrix conventions on pages 3–4."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix order, exponential and trigonometric series, and finite sums. The fixed TrureTuring result is used in the separate proof submission.",
+    "domains": "Use an n-by-d array of algebra elements and test the resulting n-by-n matrix on vectors of length n.",
+    "nonvacuity": "The scalar complex algebra with the zero array is admissible at the lowest dimensions, and the pinned counterexample is admissible at n=3 and d=2.",
+    "preparer": "site-publication-fa4ef7418c984b2d86bead1ace48a2c45afde576",
+    "reviewer": "site-review-SYgdeFT928mOswGYoUFgwReBox-H79EAJw38TQsAZfQ",
+    "source_sha256": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3",
+    "target_digest": "8889a0f3e1a25d1b8c239d0b00cf8c42dbeef76c37726b61c084bee5660901ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2108.06662v1, §4, p. 10, Conjecture 4.3. See Definition 4.1, p. 9, and the inner product and positivity conventions on pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Krishna formulated the C*-algebraic conjecture and proved the commutative unital case in Theorem 4.4. The paper credits Jan Vybíral with proving the scalar Novak conjecture recorded as Theorem 1.5.",
+    "revision": "fa4ef7418c984b2d86bead1ace48a2c45afde576",
+    "sha256": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3"
+  },
+  "source_digest": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3",
+  "sources": {
+    "README.md": {
+      "sha256": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Series\n\nopen scoped BigOperators\n\n/-- The C*-algebraic cosine from Definition 4.1. -/\nnoncomputable def cstarNovakCos {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]\n    (x : A) : A :=\n  (2 : ℂ)⁻¹ • (NormedSpace.exp (Complex.I • x) +\n    NormedSpace.exp (-(Complex.I • x)))\n\n/-- The coordinate factors are multiplied in increasing order. -/\nnoncomputable def cstarNovakEntry {A : Type*} [CStarAlgebra A] (n d : ℕ)\n    (x : Fin n → Fin d → A) (j k : Fin n) : A :=\n  (List.ofFn fun l => (2 : ℂ)⁻¹ • (1 + cstarNovakCos (x j l - x k l))).prod -\n    ((n : ℂ)⁻¹) • 1\n\n/-- Matrix positivity for the paper's left-linear A-valued inner product. -/\ndef cstarNovakPositiveMatrix {A : Type*} [CStarAlgebra A] [PartialOrder A]\n    {n : ℕ} (M : Fin n → Fin n → A) : Prop :=\n  (∀ j k, star (M j k) = M k j) ∧\n    ∀ v : Fin n → A, 0 ≤ ∑ j, ∑ k, M j k * v k * star (v j)\n\n/-- Krishna's C*-algebraic Novak conjecture in Type 0. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n    (n d : ℕ), 2 ≤ n → 2 ≤ d → ∀ x : Fin n → Fin d → A,\n    (∀ j l, IsSelfAdjoint (x j l)) → cstarNovakPositiveMatrix (cstarNovakEntry n d x)\n",
+    "state": "preparing",
+    "target_digest": "8889a0f3e1a25d1b8c239d0b00cf8c42dbeef76c37726b61c084bee5660901ec"
+  },
+  "target_id": "proposition"
+}
