@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194105-1E5F-CStarNovakConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a unital complex $C^*$-algebra with unit $1_A$. For integers $n,d\\ge 2$, choose $x_{j,\\ell}\\in A$ with $x_{j,\\ell}^*=x_{j,\\ell}$ for every $1\\le j\\le n$ and $1\\le\\ell\\le d$. Define $M\\in M_n(A)$ by\n\n$$\nM_{jk}=\\left(\\prod_{\\ell=1}^{d}\n  \\frac{1_A+\\cos(x_{j,\\ell}-x_{k,\\ell})}{2}\\right)-\\frac{1}{n}1_A,\n\\qquad 1\\le j,k\\le n.\n$$\n\nIs $M$ positive for every such choice? In the paper's convention, this means\n\n$$\nM_{kj}=M_{jk}^* \\quad (1\\le j,k\\le n),\\qquad\n0\\le \\sum_{j=1}^{n}\\sum_{k=1}^{n} M_{jk}v_k v_j^*\n\\quad\\text{for every }v\\in A^n.\n$$",
+          "title": "C*-algebraic Novak Conjecture (Krishna, Conjecture 4.3)",
+          "value": "The conjecture asks whether the scalar Novak matrix inequality survives when its cosine factors take values in an arbitrary unital C*-algebra and are multiplied in coordinate order."
+        },
+        "zh": {
+          "statement": "设 $A$ 为有单位元 $1_A$ 的复 $C^*$ 代数。取整数 $n,d\\ge 2$，并对每个 $1\\le j\\le n$ 和 $1\\le\\ell\\le d$ 选取满足 $x_{j,\\ell}^*=x_{j,\\ell}$ 的元素 $x_{j,\\ell}\\in A$。定义矩阵 $M\\in M_n(A)$，其条目为\n\n$$\nM_{jk}=\\left(\\prod_{\\ell=1}^{d}\n  \\frac{1_A+\\cos(x_{j,\\ell}-x_{k,\\ell})}{2}\\right)-\\frac{1}{n}1_A,\n\\qquad 1\\le j,k\\le n.\n$$\n\n任意这样的选取所给出的 $M$ 都是正矩阵吗？按论文的约定，正性要求\n\n$$\nM_{kj}=M_{jk}^* \\quad (1\\le j,k\\le n),\\qquad\n0\\le \\sum_{j=1}^{n}\\sum_{k=1}^{n} M_{jk}v_k v_j^*\n\\quad\\text{对每个 }v\\in A^n.\n$$",
+          "title": "C* 代数版 Novak 猜想（Krishna 猜想 4.3）",
+          "value": "该猜想考察余弦因子取值于任意含幺 C* 代数、并按坐标顺序相乘时，标量版 Novak 矩阵不等式是否仍成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "arXiv:2108.06662v1, §4, p. 10, Conjecture 4.3. See Definition 4.1, p. 9, and the inner product and positivity conventions on pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Krishna formulated the C*-algebraic conjecture and proved the commutative unital case in Theorem 4.4. The paper credits Jan Vybíral with proving the scalar Novak conjecture recorded as Theorem 1.5.",
+        "revision": "fa4ef7418c984b2d86bead1ace48a2c45afde576",
+        "sha256": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3"
+      },
+      "state": "preparing",
+      "target_digest": "8889a0f3e1a25d1b8c239d0b00cf8c42dbeef76c37726b61c084bee5660901ec"
+    }
+  }
 }
