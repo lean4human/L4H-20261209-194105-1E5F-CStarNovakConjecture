@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality at n=2 or d=2 is allowed, and the source bounds exclude zero and one for either parameter.",
+      "clause": "domain-and-inputs",
+      "conclusion": "Each eligible array must give a positive matrix, as stated at the end of wishpool_target_prop.",
+      "definitions": "Fin n and Fin d identify the row and coordinate ranges by adding one to the corresponding Lean indices.",
+      "dependencies": "CStarAlgebra provides the unital complex structure and IsSelfAdjoint expresses equality with the star.",
+      "hypotheses": "The C*-algebra is unital and complex. Both dimensions are at least two and every array entry is self-adjoint.",
+      "nonvacuity": "The complex numbers with n=d=2 and the zero array already instantiate all domain and input hypotheses.",
+      "quantifiers": "The assertion ranges over every eligible algebra, both natural dimensions and every array of coordinate values.",
+      "scope_and_credit": "Krishna poses the universal domain in Conjecture 4.3. The target uses the Type 0 fragment described in the assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries use a zero difference. When d=2 the ordered list contains exactly two factors.",
+      "clause": "matrix-entries",
+      "conclusion": "Each entry multiplies the factors (1+cos)/2 in coordinate order and then subtracts the unit multiplied by 1/n.",
+      "definitions": "List.ofFn enumerates Fin d in increasing order and List.prod multiplies the displayed factors in that order.",
+      "dependencies": "The entry definition uses the C*-algebra cosine, complex scalar multiplication, finite indexing and list multiplication.",
+      "hypotheses": "Inputs are the self-adjoint coordinate values in the statement, and n≥2 makes the scalar inverse well defined.",
+      "nonvacuity": "The finite row and coordinate ranges are inhabited for the declared bounds, including the least admissible dimensions.",
+      "quantifiers": "The same entry formula applies to every pair of row and column indices, including equal indices.",
+      "scope_and_credit": "The display is Krishna’s Conjecture 4.3 with an explicit increasing order and the scalar term embedded by the unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When j=k the same equality requires the diagonal entry to equal its own adjoint.",
+      "clause": "matrix-self-adjointness",
+      "conclusion": "Equality symmetry identifies the displayed M_{kj}=M_{jk}^* with Lean’s star (M j k) = M k j.",
+      "definitions": "The matrix involution transposes entries and takes the star of each entry, as specified on page 3.",
+      "dependencies": "The pointwise formula needs the algebra star and the two finite matrix indices supplied by the target.",
+      "hypotheses": "The equation is one required part of positivity for the matrix built from each admissible input array.",
+      "nonvacuity": "The condition has both diagonal and off-diagonal instances for every admitted value of n.",
+      "quantifiers": "Every pair of row and column indices must satisfy the adjoint equation, including pairs on the diagonal.",
+      "scope_and_credit": "Krishna defines matrix self-adjointness via the involution on page 3 and includes it in positivity on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is included, and vectors with arbitrary support and arbitrary entries are also quantified.",
+      "clause": "matrix-quadratic-form",
+      "conclusion": "Lean places zero on the lower side and preserves the factor order and nested finite sums of the displayed quadratic form.",
+      "definitions": "Expanding the left-linear inner product with (Mv)_j gives the term M_{jk} times v_k times the adjoint of v_j.",
+      "dependencies": "Finite sums use Mathlib big operators, and the comparison uses the ordered algebra underlying the target.",
+      "hypotheses": "The matrix comes from the ordered entry formula and nonnegativity is evaluated in the compatible C*-order on A.",
+      "nonvacuity": "The upstream witness supplies an admissible vector for which this form takes the value −2 times the identity.",
+      "quantifiers": "The inequality is required for every vector v in A^n and sums over all ordered pairs of indices.",
+      "scope_and_credit": "The positivity convention is Krishna’s on pages 3–4. TrureTuring’s fixed result refutes this conjunct for a concrete matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes every vector index, so the same expansion applies when either vector has zero components.",
+      "clause": "left-linear-inner-product",
+      "conclusion": "After expanding each component of Mv, Lean’s summand retains the left position of the matrix entry.",
+      "definitions": "Page 3 defines the left-linear form by putting the adjoint of the second vector’s component on the right.",
+      "dependencies": "Distributivity expands the inner product into the nested finite sums supplied by Mathlib’s big operators.",
+      "hypotheses": "The arguments lie in A^n and the result is compared with zero in the canonical order of the same algebra.",
+      "nonvacuity": "The expression is defined on all stated A-valued vectors, including standard basis vectors and the upstream witness vector.",
+      "quantifiers": "The inner product is defined for every pair of A-valued vectors, and the positivity test uses it on Mv and v.",
+      "scope_and_credit": "Krishna gives this left Hilbert C*-module inner product on page 3 and uses it to define matrix positivity on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential series starts at exponent zero with the unit term, so the zero input is among the defined cases.",
+      "clause": "cosine-and-exponential",
+      "conclusion": "NormedSpace.exp and Complex.I implement the displayed exponential arguments, and the inverse scalar two averages their sum.",
+      "definitions": "The norm-convergent exponential is the sum of factorial-scaled powers, and the cosine averages the values at iX and −iX.",
+      "dependencies": "The target imports Mathlib’s trigonometric series module and uses NormedSpace.exp with the complex scalar action.",
+      "hypotheses": "A unital complex C*-algebra provides the unit, complex scalar action and completeness for the norm-convergent series.",
+      "nonvacuity": "Every coordinate difference is an element of the same algebra and is a valid argument of the exponential cosine.",
+      "quantifiers": "The cosine and exponential are defined on algebra elements, and each entry uses the cosine at its coordinate difference.",
+      "scope_and_credit": "The series is the display preceding Definition 4.1 on page 9, and the cosine is the second function in Definition 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the scalar complex case and the algebra of two-by-two complex matrices have carriers in the chosen universe.",
+      "clause": "order-and-universe",
+      "conclusion": "The target asserts the original positivity direction over Type 0, a subclass of the algebras in the paper’s universal conjecture.",
+      "definitions": "The compatible star order implements comparison by nonnegativity in the positive-element order of the C*-algebra.",
+      "dependencies": "The matrix order import supplies the compatible matrix order used by the pinned witness, and the target abstracts over that order.",
+      "hypotheses": "The explicit PartialOrder and StarOrderedRing hypotheses specify the order used for the quadratic form.",
+      "nonvacuity": "The counterexample algebra carries Mathlib’s matrix C*-algebra and compatible order instances, as used in the fixed statement’s proof.",
+      "quantifiers": "Lean ranges over carriers in Type 0 with algebra and compatible order structures, and each instantiated matrix is tested on all vectors.",
+      "scope_and_credit": "The universe bound is a formalization choice. Krishna’s claim includes the witness algebra, and TrureTuring proves the negation of the restricted target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d2e94c51232360f405f10b0e58a128e01163767cc388c17073d62bd69a94d8e",
+  "repository": "lean4human/L4H-20261209-194105-1E5F-CStarNovakConjecture",
+  "reviewer_operation": "site-review-SYgdeFT928mOswGYoUFgwReBox-H79EAJw38TQsAZfQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All obligations of Krishna’s Conjecture 4.3 are accounted for by the frozen domain and coordinate hypotheses, the entrywise ordered product with its scalar correction and exponential cosine, and both parts of positivity. The inner product and adjoint use the conventions on pages 3–4. The compatible order and Type 0 bound are explicit in the frozen assumptions. This bound restricts the quantified carriers while retaining the concrete matrix algebra of the fixed disproof. The scalar theorem and the commutative theorem retain their original credit.",
+  "source_digest": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想考察余弦因子取值于任意含幺 C* 代数、并按坐标顺序相乘时，标量版 Novak 矩阵不等式是否仍成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bounds are inclusive at two for each dimension. The diagonal and zero-vector tests are included in positivity.",
+        "correspondence": {
+          "conclusion": "For every admissible array the constructed matrix must be self-adjoint and have a nonnegative quadratic form on every A-valued vector.",
+          "correspondence": "Adding one to the finite indices retrieves the paper’s indices. The Lean product, unit multiple, and order of the quadratic-form factors match the source formulas.",
+          "definitions": "The entry uses the exponential cosine and increasing coordinate order. Positivity uses conjugate transposition and the paper’s left-linear form.",
+          "hypotheses": "The algebra is unital and complex with its compatible star order. Both dimensions are at least two and every coordinate value is self-adjoint.",
+          "reviewer": "site-review-SYgdeFT928mOswGYoUFgwReBox-H79EAJw38TQsAZfQ",
+          "scope": "The target covers Type 0 carriers. The source quantifies over unital C*-algebras, which include the algebra of the pinned counterexample.",
+          "source_statement": "Krishna, arXiv:2108.06662v1, §4, p. 10, Conjecture 4.3, with Definition 4.1 and the matrix conventions on pages 3–4."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix order, exponential and trigonometric series, and finite sums. The fixed TrureTuring result is used in the separate proof submission.",
+        "domains": "Use an n-by-d array of algebra elements and test the resulting n-by-n matrix on vectors of length n.",
+        "evidence": {
+          "audit_sha256": "270a6e9288f5a8fbb5c9ac720697a3364260948299fded09f54849d4b6af7ec8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d2e94c51232360f405f10b0e58a128e01163767cc388c17073d62bd69a94d8e"
+        },
+        "nonvacuity": "The scalar complex algebra with the zero array is admissible at the lowest dimensions, and the pinned counterexample is admissible at n=3 and d=2.",
+        "preparer": "site-publication-fa4ef7418c984b2d86bead1ace48a2c45afde576",
+        "reviewer": "site-review-SYgdeFT928mOswGYoUFgwReBox-H79EAJw38TQsAZfQ",
+        "source_sha256": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3",
+        "target_digest": "8889a0f3e1a25d1b8c239d0b00cf8c42dbeef76c37726b61c084bee5660901ec"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "fa4ef7418c984b2d86bead1ace48a2c45afde576",
         "sha256": "22a3bf168307ce261677dbc24d8e750b7b6df96193354bef2364f3d0bb5ae5c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8889a0f3e1a25d1b8c239d0b00cf8c42dbeef76c37726b61c084bee5660901ec"
     }
   }
